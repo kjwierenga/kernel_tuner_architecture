@@ -53,3 +53,9 @@ The site is public. Do not put private data in the model.
 ## Keeping it current
 
 Update the model when you add or rename a module in `kernel_tuner/` (a new backend or runner, for example). Individual strategies, backends and observers are intentionally not modelled one by one.
+
+## License
+
+Copyright 2026 Netherlands eScience Center. The model and the documents in this repository use the [Apache License 2.0](LICENSE).
+
+The folder `docs/` also holds files from Structurizr and from other libraries. These files keep their own licenses.
