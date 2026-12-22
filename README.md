@@ -6,10 +6,10 @@
 
 ## Viewing
 
-Interactive, with Structurizr Lite:
+Start the viewer with Structurizr:
 
 ```sh
-docker run -it --rm -p 8080:8080 -v "$PWD":/usr/local/structurizr structurizr/lite
+docker run -it --rm -u "$(id -u):$(id -g)" -e PORT=8080 -p 8080:8080 -v "$PWD":/usr/local/structurizr structurizr/structurizr:2026.05.22 local
 ```
 
 Then open <http://localhost:8080>.
@@ -17,8 +17,8 @@ Then open <http://localhost:8080>.
 ## Validating and exporting
 
 ```sh
-docker run --rm -v "$PWD":/work -w /work structurizr/structurizr validate -workspace workspace.dsl
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work structurizr/structurizr export -workspace workspace.dsl -format mermaid -output out
+docker run --rm -v "$PWD":/work -w /work structurizr/structurizr:2026.05.22 validate -workspace workspace.dsl
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work structurizr/structurizr:2026.05.22 export -workspace workspace.dsl -format mermaid -output out
 ```
 
 The Mermaid export produces flowcharts, not Mermaid `C4Context` syntax. Other export formats include `plantuml` and `dot`.
@@ -34,13 +34,13 @@ To update the site after you change `workspace.dsl`:
 1. Check the model:
 
    ```sh
-   docker run --rm -v "$PWD":/work -w /work structurizr/structurizr validate -workspace workspace.dsl
+   docker run --rm -v "$PWD":/work -w /work structurizr/structurizr:2026.05.22 validate -workspace workspace.dsl
    ```
 
 2. Export the site:
 
    ```sh
-   docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work structurizr/structurizr export -workspace workspace.dsl -format static -output docs
+   docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/work -w /work structurizr/structurizr:2026.05.22 export -workspace workspace.dsl -format static -output docs
    touch docs/.nojekyll
    ```
 
