@@ -1,5 +1,7 @@
 # Architecture model
 
+**Live site, hosted on GitHub Pages:** <https://kjwierenga.github.io/kernel_tuner_architecture/>
+
 `workspace.dsl` is a [C4 model](https://c4model.com) of Kernel Tuner in [Structurizr DSL](https://docs.structurizr.com/dsl). It has a system context view, a container view, a component view of the `kernel_tuner` package, and two dynamic views (a `tune_kernel` call and parallel tuning).
 
 ## Viewing

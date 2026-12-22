@@ -1,6 +1,6 @@
 # Making of
 
-This file tells how the model was made with Claude Code. It lists the main prompts, in order. The model began in `doc/architecture` in the Kernel Tuner repository. It now lives in this repository.
+This file tells how the model was made with Claude Code. It lists the main prompts, in order. The model began in `doc/architecture` in the Kernel Tuner repository. It now lives in this repository. The site is hosted on GitHub Pages.
 
 ## Prompts
 
@@ -19,14 +19,14 @@ This file tells how the model was made with Claude Code. It lists the main promp
 5. **Fixing the preview.**
    The prompts were short error reports. Claude read the logs and fixed each cause.
 
-6. **"Can we host the Structurizr viewer on Netlify?"**
-   Not the server. But the Structurizr image can export a static site.
+6. **"Can we deploy to gh pages statically (without workflow)?"**
+   Yes. The Structurizr image can export a static site. GitHub Pages serves the folder `docs/` on the `main` branch.
 
-7. **"Generate static files locally and deploy with Netlify. Name the project ktc4-<random string>."**
-   Claude exported the site and created the project. Then it deployed the site. Later, we removed the Netlify project. The plan is to use GitHub Pages.
+7. **"Yes, go ahead. How do I update the site when workspace.dsl changes?"**
+   Claude created the GitHub repository, exported the site and turned on GitHub Pages. The README lists the update steps.
 
-8. **"Add a small section about deploying on Netlify to the README, in ASD-STE100 (80% of the way)."**
-   And then this file.
+8. **Documentation.**
+   Claude wrote the README and this file in simplified English (ASD-STE100, about 80%).
 
 ## Lessons
 
